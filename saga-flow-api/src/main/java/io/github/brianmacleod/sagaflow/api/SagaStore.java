@@ -12,12 +12,32 @@ public interface SagaStore {
      * @param instance
      * @param <C>
      */
-    <C extends SagaContext> void save(SagaInstance<C> instance); // TODO: Should this and the others below be SagaInstance<?>?
+    <C extends SagaContext> void save(SagaInstance<C> instance);
 
     /**
      * TODO
-     * @param id
+     * @param sagaId
+     * @param result
+     */
+    void addStepResult(String sagaId, StepResult result);
+
+    /******************************************************************************************************************/
+    /******************************************************************************************************************/
+    /******************************************************************************************************************/
+    /******************************************************************************************************************/
+
+    /**
+     * TODO
+     * @param sagaId
      * @return
      */
-    Optional<SagaInstance<?>> find(String id);
+    Optional<SagaInstance<?>> find(String sagaId);
+
+    /**
+     * TODO
+     * @param sagaId
+     * @param stepIndex
+     * @param status
+     */
+    void updateStepStatus(String sagaId, int stepIndex, StepStatus status);
 }

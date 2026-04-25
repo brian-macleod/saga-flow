@@ -15,7 +15,9 @@ import java.util.Optional;
 @Slf4j
 public class SagaManagerImpl implements SagaManager {
 
+    // TODO: Review all of these members and determine if any would be better off being constructed within this class
     private final SagaStore sagaStore;
+    private final OrchestrationEngine orchestrationEngine;
 
     private static final SagaRegistry sagaRegistry = new SagaRegistry(); // TODO: Should this be injected as well?
 
@@ -26,10 +28,11 @@ public class SagaManagerImpl implements SagaManager {
     public <C extends SagaContext> String start(
         SagaType<C> type,
         C context
-    ) throws SagaDefinitionNotFoundException { // TODO: Figure out how to format this
+    ) throws SagaDefinitionNotFoundException {
+
         Optional<Saga<C>> opt = sagaRegistry.lookup(type);
         if (opt.isEmpty()) {
-            throw new SagaDefinitionNotFoundException("No saga defined for the given type");
+            throw new SagaDefinitionNotFoundException();
         }
 
         var instance = new SagaInstance<C>(type, context);
@@ -43,11 +46,11 @@ public class SagaManagerImpl implements SagaManager {
 
         Saga<C> definition = opt.get();
         SagaExecutionMode mode = definition.getMode();
-//        switch (mode) { // TODO: Implement this
-//            case CHOREOGRAPHY -> throw new UnsupportedOperationException("Choreographed saga definitions are not currently supported");
-//            case ORCHESTRATION ->  throw new UnsupportedOperationException("Orchestrated saga definitions are not currently supported");
-//            default -> throw new IllegalStateException("Unknown execution mode: " + mode);
-//        }
+        switch (mode) { // TODO: Implement this
+            case CHOREOGRAPHY -> throw new UnsupportedOperationException("Choreographed saga definitions are not currently supported");
+            case ORCHESTRATION -> orchestrationEngine.start(instance);
+            default -> throw new IllegalStateException("Unknown execution mode: " + mode);
+        }
 
         return instance.getId();
     }

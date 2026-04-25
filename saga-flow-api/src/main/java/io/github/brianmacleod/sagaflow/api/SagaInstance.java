@@ -1,6 +1,7 @@
 package io.github.brianmacleod.sagaflow.api;
 
 import lombok.Getter;
+import lombok.Setter;
 
 import java.time.Instant;
 import java.util.UUID;
@@ -25,10 +26,38 @@ public class SagaInstance<C extends SagaContext> {
     @Getter
     private final SagaType<C> type;
 
-    private final C context;
-    private final Instant creationTime;
-    private SagaStatus status; // TODO: Can this be calculated using an aggregate of the step statuses?;
+    /**
+     * TODO
+     */
+    @Getter
+    @Setter
+    private SagaStatus status;
+
+    /**
+     * TODO
+     */
+    @Getter
+    @Setter
     private int stepIndex;
+
+    /**
+     * TODO
+     */
+    @Getter
+    private final C context;
+
+    /**
+     * TODO
+     */
+    @Getter
+    private final Instant creationTime;
+
+    /**
+     * TODO
+     */
+    @Getter
+    @Setter
+    private Instant modTime;
 
     /**
      * TODO
@@ -39,7 +68,7 @@ public class SagaInstance<C extends SagaContext> {
         this.id = UUID.randomUUID().toString();
         this.type = type;
         this.context = context;
-        this.creationTime = Instant.now();
+        this.creationTime = modTime = Instant.now();
         this.status = SagaStatus.CREATED;
         this.stepIndex = 0;
     }
@@ -53,6 +82,7 @@ public class SagaInstance<C extends SagaContext> {
         this.type = other.type;
         this.context = other.context;
         this.creationTime = other.creationTime;
+        this.modTime = other.modTime;
         this.status = other.status;
         this.stepIndex = other.stepIndex;
     }

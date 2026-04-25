@@ -1,5 +1,7 @@
 package io.github.brianmacleod.sagaflow.api;
 
+import lombok.Getter;
+
 import java.time.Duration;
 import java.util.*;
 
@@ -8,12 +10,20 @@ import java.util.*;
  */
 public class RetryPolicy {
 
+    /**
+     * TODO
+     */
     public static final RetryPolicy DEFAULT = RetryPolicy.builder()
         .maxAttempts(3)
         .backoffStrategy(ExponentialBackoff.DEFAULT)
         .build();
 
+    /**
+     * TODO
+     */
+    @Getter
     private final int maxAttempts;
+
     private final ExponentialBackoff backoffStrategy;
     private final Set<Class<? extends Throwable>> recoverable;
     private final Set<Class<? extends Throwable>> unrecoverable;
@@ -40,17 +50,26 @@ public class RetryPolicy {
 
     /**
      * TODO
-     * @param currentAttempt
      * @param throwable
      * @return
      */
-    public boolean shouldRetry(int currentAttempt, Throwable throwable) {
-        if (currentAttempt >= maxAttempts || hasType(throwable, unrecoverable)) {
+    public boolean shouldRetry(Throwable throwable) {
+        if (hasType(throwable, unrecoverable)) {
             return false;
         }
         else {
             return recoverable.isEmpty() || hasType(throwable, recoverable);
         }
+    }
+
+    /**
+     * TODO
+     * @param currentAttempt
+     * @param throwable
+     * @return
+     */
+    public boolean shouldRetry(int currentAttempt, Throwable throwable) {
+        return currentAttempt < maxAttempts && shouldRetry(throwable);
     }
 
     /**

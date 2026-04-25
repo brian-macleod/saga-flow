@@ -1,5 +1,6 @@
 package io.github.brianmacleod.sagaflow.api;
 
+import java.time.Duration;
 import java.util.List;
 
 /**
@@ -13,6 +14,12 @@ public interface Saga<C extends SagaContext> {
      * @return
      */
     RetryPolicy getDefaultRetryPolicy();
+
+    /**
+     * TODO
+     * @return
+     */
+    Duration getDefaultTimeout();
 
     /**
      * TODO

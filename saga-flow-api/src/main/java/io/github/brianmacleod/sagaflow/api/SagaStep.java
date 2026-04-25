@@ -1,5 +1,7 @@
 package io.github.brianmacleod.sagaflow.api;
 
+import io.github.brianmacleod.sagaflow.api.exception.SagaStepException;
+
 import java.time.Duration;
 
 /**
@@ -19,13 +21,14 @@ public interface SagaStep<C extends SagaContext> {
      * @param context
      * @return
      */
-    C execute(C context);
+    C execute(C context) throws SagaStepException;
 
     /**
      * TODO
      * @param context
      */
     void compensate(C context); // TODO: Should this return the context too?
+                                // TODO: Should this throw a SagaStepException?
 
     /**
      * TOOD
